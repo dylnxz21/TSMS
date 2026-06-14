@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TSMS Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Traffic Simulation and Management System</h1>
+    <p>Frontend Dashboard</p>
+</header>
+
+<main class="dashboard">
+
+    <!-- Scenario Creation -->
+    <section class="card">
+        <h2>Create Scenario</h2>
+        <input id="scenarioName" placeholder="Scenario Name">
+        <input id="duration" type="number" placeholder="Duration">
+        <button onclick="createScenario()">Create Scenario</button>
+        <pre id="scenarioResult"></pre>
+    </section>
+
+    <!-- Simulation -->
+    <section class="card">
+        <h2>Run Simulation</h2>
+        <input id="scenarioId" type="number" placeholder="Scenario ID">
+        <input id="intersectionId" type="number" placeholder="Intersection ID">
+        <input id="planId" type="number" placeholder="Plan ID">
+        <button onclick="runSimulation()">Run Simulation</button>
+        <pre id="simulationResult"></pre>
+    </section>
+
+    <!-- ML Prediction -->
+    <section class="card">
+        <h2>ML Delay Prediction</h2>
+        <button onclick="predictDelay()">Predict Delay</button>
+        <pre id="mlResult"></pre>
+    </section>
+
+    <!-- Road Connection -->
+    <section class="card">
+        <h2>Create Road Connection</h2>
+
+        <input type="number" id="fromIntersectionId" placeholder="From Intersection ID">
+        <input type="number" id="toIntersectionId" placeholder="To Intersection ID">
+
+        <input type="number" id="travelTime" placeholder="Travel Time">
+        <input type="number" id="distance" placeholder="Distance">
+
+        <input type="number" id="queueLength" placeholder="Queue Length">
+        <input type="number" id="averageDelay" placeholder="Average Delay">
+
+        <button onclick="createRoadConnection()">Create Connection</button>
+
+        <pre id="connectionResult"></pre>
+    </section>
+
+    <!-- Route Optimization -->
+    <section class="card">
+        <h2>Route Optimization</h2>
+
+        <input type="number" id="startIntersectionId" placeholder="Start Intersection ID">
+        <input type="number" id="destinationIntersectionId" placeholder="Destination Intersection ID">
+
+        <button onclick="optimizeRoute()">Optimize Route</button>
+
+        <pre id="routeResult"></pre>
+    </section>
+
+    <!-- Network Simulation -->
+    <section class="card">
+        <h2>Network Simulation</h2>
+
+        <button onclick="runNetworkSimulation()">
+            Run Network Simulation
+        </button>
+
+        <pre id="networkResult"></pre>
+    </section>
+
+    <!-- Incident Management -->
+    <section class="card">
+        <h2>Create Traffic Incident</h2>
+
+        <input type="number" id="incidentConnectionId" placeholder="Connection ID">
+
+        <input type="text" id="incidentType" placeholder="Incident Type">
+
+        <input type="number" id="incidentSeverity" placeholder="Severity (1-3)">
+
+        <input type="text" id="incidentDescription" placeholder="Description">
+
+        <button onclick="createIncident()">Create Incident</button>
+
+        <pre id="incidentResult"></pre>
+    </section>
+
+    <!-- Signal Optimization -->
+    <section class="card">
+        <h2>Signal Optimization</h2>
+
+        <input type="number" id="northFlow" placeholder="North Flow">
+        <input type="number" id="southFlow" placeholder="South Flow">
+        <input type="number" id="eastFlow" placeholder="East Flow">
+        <input type="number" id="westFlow" placeholder="West Flow">
+
+        <input type="number" id="cycleTime" placeholder="Cycle Time" value="90">
+        <input type="number" id="allRed" placeholder="All Red Time" value="5">
+
+        <button onclick="optimizeSignals()">
+            Optimize Signals
+        </button>
+
+        <pre id="signalResult"></pre>
+    </section>
+
+    <!-- Emergency Green Wave -->
+    <section class="card">
+        <h2>Emergency Green Wave</h2>
+
+        <input type="text"
+               id="emergencyVehicleType"
+               placeholder="Vehicle Type (ambulance)">
+
+        <input type="text"
+               id="greenWaveRoute"
+               placeholder="Route (e.g. 1,2,3,4)">
+
+        <input type="number"
+               id="priorityDuration"
+               placeholder="Priority Duration"
+               value="60">
+
+        <button onclick="activateGreenWave()">
+            Activate Green Wave
+        </button>
+
+        <pre id="greenWaveResult"></pre>
+    </section>
+
+</main>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
