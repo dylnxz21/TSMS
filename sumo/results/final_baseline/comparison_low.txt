@@ -1,0 +1,39 @@
+
+Scenario: low; comparison: Fixed vs Adaptive V3
+
+===========================================================================
+TSMS - FIXED VS ADAPTIVE TRAFFIC CONTROL
+===========================================================================
+Metric                               Fixed      Adaptive         Change
+---------------------------------------------------------------------------
+Average travel time (s)              87.12         86.18         +1.08%
+Average waiting time (s)             18.54         18.14         +2.16%
+Average time loss (s)                32.28         31.41         +2.69%
+---------------------------------------------------------------------------
+Completed trips                        129           126
+Unfinished trips                        21            24
+Total completed waiting (s)        2392.00       2286.00
+
+===========================================================================
+MATCHED VEHICLE COMPARISON
+===========================================================================
+Vehicles completed in both runs: 125
+
+Metric                               Fixed      Adaptive         Change
+---------------------------------------------------------------------------
+Average travel time (s)              87.48         86.30         +1.35%
+Average waiting time (s)             18.82         18.12         +3.74%
+Average time loss (s)                32.62         31.41         +3.69%
+---------------------------------------------------------------------------
+
+Individual vehicle travel times:
+Faster with adaptive: 75
+Slower with adaptive: 22
+Unchanged: 28
+
+Completed in both experiments: 125
+
+Interpretation:
+Positive percentage = lower average time in adaptive mode.
+Negative percentage = higher average time in adaptive mode.
+Completed-trip averages may be affected by different sets of vehicles finishing within the time limit.

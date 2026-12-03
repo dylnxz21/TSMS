@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <scheme name="TSMS City">
+
+        <background
+            backgroundColor="235,240,229"
+            showGrid="0"/>
+
+        <edges
+            laneEdgeMode="0"
+            laneShowBorders="1"
+            showLinkDecals="1"
+            showLinkRules="1"
+            hideConnectors="0"
+            widthExaggeration="1.8"
+            minSize="0"
+            showDirection="0">
+
+            <colorScheme name="uniform">
+                <entry color="65,69,75"
+                       threshold="0"
+                       name="road"/>
+            </colorScheme>
+
+        </edges>
+
+        <vehicles
+            vehicleMode="0"
+            vehicleQuality="2"
+            vehicle_minSize="0"
+            vehicle_exaggeration="1.4"
+            vehicle_constantSize="0"
+            showBlinker="1"
+            vehicleName_show="0">
+
+            <colorScheme name="given vehicle/type/route color">
+                <entry color="65,145,220"/>
+            </colorScheme>
+
+        </vehicles>
+
+        <junctions
+            junctionMode="0"
+            drawShape="1"
+            showLane2Lane="0"
+            junctionID_show="1"
+            junctionID_size="14"
+            junctionID_color="20,35,55"
+            junctionID_bgColor="255,255,255,230"
+            junctionID_constantSize="1"
+            internalJunctionName_show="0"
+            drawLinkTLIndex_show="0"
+            drawLinkJunctionIndex_show="0">
+
+            <colorScheme name="uniform">
+                <entry color="65,69,75"/>
+            </colorScheme>
+
+        </junctions>
+
+        <polys
+            polyMode="0"
+            polyName_show="0"/>
+
+        <pois
+            poiMode="0"
+            poiName_show="0"
+            poiName_size="12"
+            poiName_color="55,75,65"
+            poiName_bgColor="255,255,255,210"
+            poiName_constantSize="1"/>
+
+    </scheme>
+
+    <viewport zoom="100" x="200" y="200"/>
+</viewsettings>

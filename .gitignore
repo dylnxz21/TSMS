@@ -5,3 +5,23 @@ __pycache__/
 .pytest_cache/
 *.db
 .DS_Store
+
+# Additional local environments
+.venv/
+.env.*
+!.env.example
+
+# Development backup copies
+*_backup.*
+*_before_*.*
+*.backup.*
+sumo/results/final_backup/
+
+# Runtime logs
+*.log
+
+# Local user setup script — review passwords before publishing
+/create_users.py
+
+# Unidentified local file
+/B1

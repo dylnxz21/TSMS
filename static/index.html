@@ -1,148 +1,1770 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>TSMS Dashboard</title>
-    <link rel="stylesheet" href="/static/style.css">
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+<style>
+.sumo-dashboard-intro { margin: 20px 32px; line-height: 1.5; }
+.simpy-tools { margin: 28px 32px; padding: 20px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; }
+.simpy-tools > summary { cursor: pointer; font-size: 1.15rem; font-weight: 700; color: #173660; padding: 8px 0; }
+.simpy-tools > p { line-height: 1.5; }
+#mainDashboard .dashboard { min-width: 0; }
+#mainDashboard .card { min-width: 0; }
+#mainDashboard pre { overflow-x: auto; }
+@media (max-width: 700px) { .simpy-tools { margin: 16px 10px; padding: 12px; } .sumo-dashboard-intro { margin: 16px; } }
+</style>
 </head>
+
+
 <body>
+
+
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
 
 <header>
     <h1>Traffic Simulation and Management System</h1>
-    <p>Frontend Dashboard</p>
+
+    
+        <p>Traffic Management Dashboard</p>
+    
 </header>
 
-<main class="dashboard">
 
-    <!-- Scenario Creation -->
-    <section class="card">
-        <h2>Create Scenario</h2>
-        <input id="scenarioName" placeholder="Scenario Name">
-        <input id="duration" type="number" placeholder="Duration">
-        <button onclick="createScenario()">Create Scenario</button>
-        <pre id="scenarioResult"></pre>
-    </section>
 
-    <!-- Simulation -->
-    <section class="card">
-        <h2>Run Simulation</h2>
-        <input id="scenarioId" type="number" placeholder="Scenario ID">
-        <input id="intersectionId" type="number" placeholder="Intersection ID">
-        <input id="planId" type="number" placeholder="Plan ID">
-        <button onclick="runSimulation()">Run Simulation</button>
-        <pre id="simulationResult"></pre>
-    </section>
+<!-- ===================================================== -->
+<!-- LOGIN PAGE -->
+<!-- ===================================================== -->
 
-    <!-- ML Prediction -->
-    <section class="card">
-        <h2>ML Delay Prediction</h2>
-        <button onclick="predictDelay()">Predict Delay</button>
-        <pre id="mlResult"></pre>
-    </section>
+<div id="loginSection" class="login-container">
+    <div class="login-choice-card">
+        <h2>Welcome to TSMS</h2>
 
-    <!-- Road Connection -->
-    <section class="card">
-        <h2>Create Road Connection</h2>
+        <p class="login-subtitle">
+            Sign in to run SUMO simulations, manage traffic and review results.
+        </p>
 
-        <input type="number" id="fromIntersectionId" placeholder="From Intersection ID">
-        <input type="number" id="toIntersectionId" placeholder="To Intersection ID">
+        <button type="button" onclick="openLoginModal()">
+            Login to TSMS
+        </button>
+    </div>
+</div>
 
-        <input type="number" id="travelTime" placeholder="Travel Time">
-        <input type="number" id="distance" placeholder="Distance">
 
-        <input type="number" id="queueLength" placeholder="Queue Length">
-        <input type="number" id="averageDelay" placeholder="Average Delay">
+<!-- ===================================================== -->
+<!-- LOGIN MODAL -->
+<!-- ===================================================== -->
 
-        <button onclick="createRoadConnection()">Create Connection</button>
+<div
+    id="loginModal"
+    class="modal-overlay"
+>
 
-        <pre id="connectionResult"></pre>
-    </section>
+    <div class="modal-card">
 
-    <!-- Route Optimization -->
-    <section class="card">
-        <h2>Route Optimization</h2>
 
-        <input type="number" id="startIntersectionId" placeholder="Start Intersection ID">
-        <input type="number" id="destinationIntersectionId" placeholder="Destination Intersection ID">
-
-        <button onclick="optimizeRoute()">Optimize Route</button>
-
-        <pre id="routeResult"></pre>
-    </section>
-
-    <!-- Network Simulation -->
-    <section class="card">
-        <h2>Network Simulation</h2>
-
-        <button onclick="runNetworkSimulation()">
-            Run Network Simulation
+        <button
+            class="modal-close"
+            onclick="closeLoginModal()"
+        >
+            ×
         </button>
 
-        <pre id="networkResult"></pre>
-    </section>
 
-    <!-- Incident Management -->
-    <section class="card">
-        <h2>Create Traffic Incident</h2>
+        <h2>TSMS Login</h2>
 
-        <input type="number" id="incidentConnectionId" placeholder="Connection ID">
 
-        <input type="text" id="incidentType" placeholder="Incident Type">
+        <div id="selectedRoleDisplay" class="modal-role">
+    TSMS Login
+</div>
 
-        <input type="number" id="incidentSeverity" placeholder="Severity (1-3)">
 
-        <input type="text" id="incidentDescription" placeholder="Description">
+        <label for="loginUsername">
+            Username
+        </label>
 
-        <button onclick="createIncident()">Create Incident</button>
+        <input
+            id="loginUsername"
+            type="text"
+            placeholder="Enter username"
+        >
 
-        <pre id="incidentResult"></pre>
-    </section>
 
-    <!-- Signal Optimization -->
-    <section class="card">
-        <h2>Signal Optimization</h2>
+        <label for="loginPassword">
+            Password
+        </label>
 
-        <input type="number" id="northFlow" placeholder="North Flow">
-        <input type="number" id="southFlow" placeholder="South Flow">
-        <input type="number" id="eastFlow" placeholder="East Flow">
-        <input type="number" id="westFlow" placeholder="West Flow">
+        <input
+            id="loginPassword"
+            type="password"
+            placeholder="Enter password"
+        >
 
-        <input type="number" id="cycleTime" placeholder="Cycle Time" value="90">
-        <input type="number" id="allRed" placeholder="All Red Time" value="5">
 
-        <button onclick="optimizeSignals()">
-            Optimize Signals
+        <button
+            class="modal-login-button"
+            onclick="login()"
+        >
+            Login
         </button>
 
-        <pre id="signalResult"></pre>
-    </section>
 
-    <!-- Emergency Green Wave -->
-    <section class="card">
-        <h2>Emergency Green Wave</h2>
+        <p id="loginMessage"></p>
 
-        <input type="text"
-               id="emergencyVehicleType"
-               placeholder="Vehicle Type (ambulance)">
 
-        <input type="text"
-               id="greenWaveRoute"
-               placeholder="Route (e.g. 1,2,3,4)">
+    </div>
 
-        <input type="number"
-               id="priorityDuration"
-               placeholder="Priority Duration"
-               value="60">
+</div>
 
-        <button onclick="activateGreenWave()">
-            Activate Green Wave
+
+
+<!-- ===================================================== -->
+<!-- APPLICATION -->
+<!-- ===================================================== -->
+
+<div
+    id="appSection"
+    style="display: none;"
+>
+
+
+    <!-- ================================================= -->
+    <!-- USER INFORMATION -->
+    <!-- ================================================= -->
+
+   <div class="user-bar">
+    <div>
+        Logged in as:
+        <strong id="currentUsername">-</strong>
+    </div>
+</div>
+
+    <main id="mainDashboard">
+      <div id="analystDashboard" style="display: none;">
+        <div class="section-title">SUMO Traffic Management</div>
+        <p class="sumo-dashboard-intro">Choose a demand scenario and controller to run the existing city network. Manual intersection, road and scenario creation is not required.</p>
+        <div class="dashboard">
+<section class="card" id="sumoCityCard" style="grid-column: 1 / -1;">
+
+                <h2>Live City Simulation (SUMO)</h2>
+
+                <p>
+                    Run and control the graphical city-wide
+                    traffic simulation using SUMO.
+                </p>
+
+                <p>
+                    Vehicles and traffic lights are displayed
+                    in the SUMO-GUI window.
+                    Traffic statistics update automatically here.
+                </p>
+
+                <h3>Simulation Status</h3>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="sumoStatus">Stopped</span>
+                </p>
+
+                <p>
+                    <strong>Simulation Time:</strong>
+                    <span id="sumoTime">0</span> seconds
+                </p>
+                
+<!-- SUMO SIMULATION CONFIGURATION -->
+
+<h3>Simulation Configuration</h3>
+
+<div style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 15px 0;
+">
+
+    <div>
+        <label for="sumoControllerMode">
+            <strong>Traffic Controller:</strong>
+        </label>
+
+        <select id="sumoControllerMode">
+            <option value="fixed">
+                Fixed-Time Control
+            </option>
+
+            <option value="adaptive">
+                Adaptive V2
+            </option>
+
+            <option value="adaptive_v3" selected>
+                Weighted Adaptive V3
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="sumoTrafficScenario">
+            <strong>Traffic Scenario:</strong>
+        </label>
+
+        <select id="sumoTrafficScenario">
+            <option value="low">
+                Low Traffic (150 vehicles)
+            </option>
+
+            <option value="medium" selected>
+                Medium Traffic (300 vehicles)
+            </option>
+
+            <option value="high">
+                High Traffic (450 vehicles)
+            </option>
+        </select>
+    </div>
+
+</div>
+
+<!-- SUMO VEHICLE REROUTING -->
+
+<h3>Vehicle Rerouting</h3>
+
+<p>
+    Pause the simulation, refresh the vehicle list,
+    then select a vehicle to reroute.
+</p>
+
+<div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+">
+    <label for="sumoRerouteVehicle">
+        <strong>Vehicle:</strong>
+    </label>
+
+    <select id="sumoRerouteVehicle">
+        <option value="">Refresh vehicles first</option>
+    </select>
+
+    <button
+        id="sumoRefreshVehiclesButton"
+        type="button"
+        onclick="refreshSumoVehicles()"
+    >
+        Refresh vehicles
+    </button>
+
+    <button
+        id="sumoRerouteButton"
+        type="button"
+        onclick="rerouteSelectedSumoVehicle()"
+        disabled
+    >
+        Reroute selected vehicle
+    </button>
+</div>
+
+<pre
+    id="sumoRerouteResult"
+    aria-live="polite"
+    style="white-space: pre-wrap; overflow-wrap: anywhere;"
+></pre>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0;">
+
+                    <button type="button" id="sumoStartBtn" onclick="startSumo()">
+                        ▶ Start
+                    </button>
+
+                    <button type="button" id="sumoPauseBtn" onclick="pauseSumo()">
+                        ⏸ Pause
+                    </button>
+
+                    <button type="button" id="sumoResumeBtn" onclick="resumeSumo()">
+                        ▶ Resume
+                    </button>
+
+                    <button type="button" id="sumoStopBtn" onclick="stopSumo()">
+                        ■ Stop
+                    </button>
+
+                </div>
+
+                <h3>Live Traffic Statistics</h3>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 15px 0;">
+
+                    <div style="padding: 15px; background: #eef4ff; border-radius: 8px;">
+
+                        <strong>Vehicles on Road</strong>
+                        <h2 id="sumoVehicles">0</h2>
+
+                    </div>
+
+                    <div style="padding: 15px; background: #fff4e5; border-radius: 8px;">
+
+                        <strong>Waiting Vehicles</strong>
+                        <h2 id="sumoWaiting">0</h2>
+
+                    </div>
+
+                    <div style="padding: 15px; background: #e9f8ee; border-radius: 8px;">
+
+                        <strong>Vehicles Arrived</strong>
+                        <h2 id="sumoArrived">0</h2>
+
+                    </div>
+
+                </div>
+<h3>SUMO Performance Measurements</h3>
+
+<p>
+    Measurements cover the current run, or the last stopped run.
+    Queue length means stopped vehicles across the whole network.
+</p>
+
+<pre id="sumoPerformanceResult" style="white-space: pre-wrap;">No performance measurements loaded.</pre>
+
+                <h3>Simulation Messages</h3>
+
+                <pre id="sumoResult" style="white-space: pre-wrap;">Ready to start SUMO.</pre>
+
+            </section>
+
+<section class="card" id="sumoFixedPlanCard" style="grid-column: 1 / -1;">
+    <h2>Fixed Traffic Light Control</h2>
+
+    <p>
+        Select an intersection and configure its green signal durations.
+    </p>
+
+    <div style="margin-bottom: 15px;">
+        <label for="sumoIntersection">Intersection</label>
+
+        <select id="sumoIntersection">
+            <option value="A0">A0</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B0">B0</option>
+            <option value="B1" selected>B1 (Central)</option>
+            <option value="B2">B2</option>
+            <option value="C0">C0</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="sumoGreen0">First Green Phase (seconds)</label>
+
+        <input
+            type="number"
+            id="sumoGreen0"
+            min="5"
+            max="120"
+            value="35"
+        >
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="sumoGreen2">Second Green Phase (seconds)</label>
+
+        <input
+            type="number"
+            id="sumoGreen2"
+            min="5"
+            max="120"
+            value="45"
+        >
+    </div>
+
+    <button
+        type="button"
+        id="sumoApplyFixedBtn"
+        onclick="applySumoFixedPlan()"
+    >
+        Apply Fixed Plan
+    </button>
+
+    <pre id="sumoFixedPlanResult"></pre>
+</section>
+
+<section
+    class="card"
+    id="sumoAdaptiveCard"
+    style="grid-column: 1 / -1;"
+>
+    <h2>Adaptive Traffic Light Control (SUMO)</h2>
+
+    <p>
+       Automatically adjusts traffic signal timings at A1, B0, B1, B2 and C1 using both stopped and moving vehicle counts, with greater weight given to stopped vehicles.
+    </p>
+
+    <p>
+        <strong>Control Mode:</strong>
+        <span id="sumoAdaptiveMode">Loading...</span>
+    </p>
+
+    <p>
+        <strong>Last Decision Time:</strong>
+        <span id="sumoAdaptiveTime">-</span>
+    </p>
+
+    <div style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+    ">
+        <button
+            type="button"
+            id="sumoEnableAdaptiveBtn"
+            onclick="enableSumoAdaptive()"
+        >
+            Enable Adaptive
         </button>
 
-        <pre id="greenWaveResult"></pre>
-    </section>
+        <button
+            type="button"
+            id="sumoDisableAdaptiveBtn"
+            onclick="disableSumoAdaptive()"
+        >
+            Disable Adaptive
+        </button>
 
-</main>
+        <button
+            type="button"
+            onclick="refreshSumoAdaptive()"
+        >
+            Refresh Status
+        </button>
+    </div>
 
-<script src="/static/script.js"></script>
+    <div style="overflow-x: auto;">
+        <table style="
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        ">
+            <thead>
+                <tr>
+                    <th>Intersection</th>
+                    <th>Phase 0 Waiting</th>
+                    <th>Phase 2 Waiting</th>
+                    <th>Green 0 (s)</th>
+                    <th>Green 2 (s)</th>
+                    <th>Verification</th>
+                </tr>
+            </thead>
+
+            <tbody id="sumoAdaptiveTableBody">
+                <tr>
+                    <td colspan="6">
+                        Start SUMO and enable adaptive control.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top: 15px;">
+        <strong>Note:</strong>
+        Adaptive control updates signal programs every
+        30 simulation seconds. Disabling adaptive mode
+        stops further updates but does not automatically
+        restore the original fixed timings.
+    </p>
+
+    <pre
+        id="sumoAdaptiveResult"
+        style="white-space: pre-wrap;"
+    >Ready.</pre>
+</section>
+
+<section class="card" style="grid-column: 1 / -1;">
+    <h2>Live SUMO Emergency Priority</h2>
+
+    <p>
+        Configure signal priority for emergency vehicles in the active
+        SUMO simulation. Coordination prepares the next downstream
+        signal using repeatedly updated arrival estimates.
+    </p>
+
+    <label for="sumoEmergencyMode">Priority Mode</label>
+
+    <select id="sumoEmergencyMode">
+        <option value="disabled">Disabled</option>
+        <option value="sequential">
+            Sequential priority with early green
+        </option>
+        <option value="coordinated">
+            Coordinated priority with early green
+        </option>
+    </select>
+
+    <button
+        type="button"
+        class="sumo-emergency-action"
+        onclick="applySumoEmergencyMode()"
+    >
+        Apply Priority Mode
+    </button>
+
+    <p>
+        The test vehicle follows B0 → B1 → B2 → A2 → A1 → A0 → B0 → C0 → C1 → C2.
+        Its emergency vehicle type must be loaded; use the medium scenario.
+        Insertion alone does not enable priority.
+    </p>
+
+    <button
+        type="button"
+        class="sumo-emergency-action"
+        onclick="insertSumoEmergencyVehicle()"
+    >
+        Insert Test Emergency Vehicle
+    </button>
+
+    <button
+        type="button"
+        class="sumo-emergency-action"
+        onclick="refreshSumoEmergencyStatus()"
+    >
+        Refresh Priority Status
+    </button>
+
+    <pre
+        id="sumoEmergencyActionResult"
+        style="white-space: pre-wrap;"
+    >No emergency action requested.</pre>
+
+    <h3>Automatic Priority Status</h3>
+
+    <pre
+        id="sumoEmergencyStatusResult"
+        style="white-space: pre-wrap;"
+    >Click Refresh Priority Status to read the current settings.</pre>
+</section>
+
+<section class="card" style="grid-column: 1 / -1;">
+
+                <h2>SUMO Incident Management</h2>
+<p>Create an accident or road closure on a mapped road, then deactivate it to restore normal conditions. This panel uses existing database road mappings; it does not create roads in SUMO.</p>
+<label for="incidentConnectionId">Road to affect:</label>
+
+<select id="incidentConnectionId">
+    <option value="">Load roads, then select a road</option>
+</select>
+
+<button type="button" onclick="loadIncidentRoads()">
+    Refresh Road List
+</button>
+
+<p id="incidentRoadsMessage" aria-live="polite"></p>
+
+                <label for="incidentType">Incident Type:</label>
+
+<input
+    id="incidentType"
+    list="incidentTypeOptions"
+    placeholder="Select or enter an incident type"
+>
+
+<datalist id="incidentTypeOptions">
+    <option value="accident">Accident</option>
+    <option value="road_closure">Road Closure</option>
+</datalist>
+
+                <input
+                    id="incidentSeverity"
+                    type="number"
+                    min="1"
+                    max="5"
+                    placeholder="Severity (1-5)"
+                >
+
+                <input
+                    id="incidentDescription"
+                    placeholder="Description"
+                >
+
+                <button onclick="createIncident()">
+                    Create Incident
+                </button>
+
+                <pre id="incidentResult"></pre>
+                <h3>Deactivate Incident</h3>
+
+<label for="deactivateIncidentId">Incident ID:</label>
+
+<input
+    id="deactivateIncidentId"
+    type="number"
+    min="1"
+    step="1"
+    placeholder="Enter the incident ID"
+>
+
+<button
+    id="deactivateIncidentButton"
+    type="button"
+    onclick="deactivateIncident()"
+>
+    Deactivate incident
+</button>
+
+<pre
+    id="incidentDeactivateResult"
+    aria-live="polite"
+    style="white-space: pre-wrap;"
+></pre>
+
+            </section>
+
+<section class="card" style="grid-column: 1 / -1;">
+    <h2>Saved SUMO Experiment Results</h2>
+
+    <p>
+        Averages cover completed trips only. Unfinished trips
+        are excluded. These are individual-run summaries;
+        vehicle groups and historical controller versions may differ.
+    </p>
+
+    <button
+        type="button"
+        id="sumoSavedResultsButton"
+        onclick="loadSavedSumoResults()"
+    >
+        Load Saved Results
+    </button>
+
+    <p id="sumoSavedResultsMessage">Results not loaded.</p>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>Demand</th>
+                    <th>Controller</th>
+                    <th>Completed</th>
+                    <th>Unfinished</th>
+                    <th>Removed</th>
+                    <th>Mean trip (s)</th>
+                    <th>Mean wait (s)</th>
+                    <th>Mean time loss (s)</th>
+                </tr>
+            </thead>
+            <tbody id="sumoSavedResultsBody"></tbody>
+        </table>
+    </div>
+</section>
+        </div>
+      </div>
+      <details id="simpyTools" class="simpy-tools">
+        <summary>Additional tools — Custom simulator (SimPy)</summary>
+        <p>Optional custom simulator setup, database network tools, plan comparison and ML predictions. These tools use separate database configuration and do not replace or configure the SUMO city network. ML predictions apply to the custom simulator, not SUMO or Adaptive V3.</p>
+        <div id="adminDashboard" style="display: none;">
+          <div class="dashboard">
+<section class="card">
+
+                <h2>Create Intersection</h2>
+
+                <input
+                    id="intersectionName"
+                    placeholder="Intersection Name"
+                >
+
+                <input
+                    id="intersectionLocation"
+                    placeholder="Location"
+                >
+
+                <input
+                    id="intersectionLanes"
+                    type="number"
+                    placeholder="Number of Lanes"
+                >
+
+                <input
+                    id="intersectionDescription"
+                    placeholder="Description"
+                >
+
+                <button onclick="createIntersection()">
+                    Create Intersection
+                </button>
+
+                <pre id="intersectionResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Create Traffic Signal Program</h2>
+
+                <input
+                    id="programIntersectionId"
+                    type="number"
+                    placeholder="Intersection ID"
+                >
+
+                <input
+                    id="programName"
+                    placeholder="Program Name"
+                >
+
+                <label for="programAllRed">
+                    All Red Time (seconds)
+                </label>
+
+                <input
+                    id="programAllRed"
+                    type="number"
+                    min="0"
+                    value="2"
+                    placeholder="All Red Time"
+                >
+
+                <p>
+                    Safety clearance time when all directions are red
+                    before switching to the next green direction.
+                </p>
+                <h3>North-South Phase</h3>
+
+                <input
+                    id="nsGreen"
+                    type="number"
+                    placeholder="NS Green Time"
+                >
+
+                <input
+                    id="nsYellow"
+                    type="number"
+                    placeholder="NS Yellow Time"
+                >
+
+                <input
+                    id="nsRed"
+                    type="number"
+                    placeholder="NS Red Time"
+                >
+
+                <h3>East-West Phase</h3>
+
+                <input
+                    id="ewGreen"
+                    type="number"
+                    placeholder="EW Green Time"
+                >
+
+                <input
+                    id="ewYellow"
+                    type="number"
+                    placeholder="EW Yellow Time"
+                >
+
+                <input
+                    id="ewRed"
+                    type="number"
+                    placeholder="EW Red Time"
+                >
+
+                <button onclick="createTrafficProgram()">
+                    Create Program
+                </button>
+
+                <pre id="programResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Create Traffic Plan</h2>
+
+                <input
+                    id="trafficPlanIntersectionId"
+                    type="number"
+                    min="1"
+                    placeholder="Intersection ID"
+                >
+
+                <p>
+                    Every fixed or adaptive Traffic Plan must
+                    belong to an intersection.
+                </p>
+
+
+                <input
+                    id="trafficPlanName"
+                    placeholder="Plan Name"
+                >
+
+                <input
+                    id="trafficPlanDescription"
+                    placeholder="Description"
+                >
+
+
+                <label for="trafficPlanMode">
+                    Plan Mode
+                </label>
+
+                <select
+                    id="trafficPlanMode"
+                    onchange="toggleTrafficPlanFields()"
+                >
+
+                    <option value="fixed">
+                        Fixed
+                    </option>
+
+                    <option value="adaptive">
+                        Adaptive
+                    </option>
+
+                </select>
+
+
+                <!-- FIXED PLAN -->
+
+                <div id="fixedPlanFields">
+
+                    <h3>Fixed Plan Configuration</h3>
+
+                    <input
+                        id="trafficPlanProgramId"
+                        type="number"
+                        min="1"
+                        placeholder="Traffic Signal Program ID"
+                    >
+
+                    <p>
+                        The Traffic Signal Program must belong
+                        to the same intersection as this
+                        Traffic Plan.
+                    </p>
+
+                    <p>
+                        Fixed mode uses the predefined signal
+                        timings stored in the selected Traffic
+                        Signal Program.
+                    </p>
+
+                </div>
+
+
+                <!-- ADAPTIVE PLAN -->
+
+                <div
+                    id="adaptivePlanFields"
+                    style="display: none;"
+                >
+
+                    <h3>Adaptive Plan Configuration</h3>
+
+                    <input
+                        id="planMinGreen"
+                        type="number"
+                        value="10"
+                        placeholder="Minimum Green Time"
+                    >
+
+                    <input
+                        id="planMaxGreen"
+                        type="number"
+                        value="60"
+                        placeholder="Maximum Green Time"
+                    >
+
+                    <input
+                        id="planReviewInterval"
+                        type="number"
+                        value="10"
+                        placeholder="Review Interval"
+                    >
+
+                    <input
+                        id="planAllRed"
+                        type="number"
+                        value="2"
+                        placeholder="All Red Time"
+                    >
+
+                    <input
+                        id="planServiceTime"
+                        type="number"
+                        value="2"
+                        placeholder="Service Time"
+                    >
+
+                    <p>
+                        Adaptive mode dynamically changes
+                        signal timing according to traffic
+                        conditions and ML-assisted delay
+                        prediction.
+                    </p>
+
+                </div>
+
+
+                <button onclick="createTrafficPlan()">
+                    Create Traffic Plan
+                </button>
+
+                <pre id="trafficPlanResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Create Scenario</h2>
+
+                <input
+                    id="scenarioName"
+                    placeholder="Scenario Name"
+                >
+
+                <input
+                    id="scenarioDescription"
+                    placeholder="Description"
+                >
+
+                
+
+                <input
+                    id="scenarioDuration"
+                    type="number"
+                    min="10"
+                    placeholder="Duration(seconds)"
+                >
+
+                <h3>Baseline Inflow</h3>
+
+                <input
+                    id="scenarioNorth"
+                    type="number"
+                    step="0.01"
+                    placeholder="North Inflow (vehicles/sec)"
+                >
+
+                <input
+                    id="scenarioSouth"
+                    type="number"
+                    step="0.01"
+                    placeholder="South Inflow (vehicles/sec)"
+                >
+
+                <input
+                    id="scenarioEast"
+                    type="number"
+                    step="0.01"
+                    placeholder="East Inflow (vehicles/sec)"
+                >
+
+                <input
+                    id="scenarioWest"
+                    type="number"
+                    step="0.01"
+                    placeholder="West Inflow (vehicles/sec)"
+                >
+
+               
+                <button onclick="createScenario()">
+                    Create Scenario
+                </button>
+
+                <pre id="scenarioResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Create Road Connection</h2>
+
+                <input
+                    id="connectionFrom"
+                    type="number"
+                    placeholder="From Intersection ID"
+                >
+
+                <input
+                    id="connectionTo"
+                    type="number"
+                    placeholder="To Intersection ID"
+                >
+
+                <input
+                    id="connectionTravelTime"
+                    type="number"
+                    placeholder="Travel Time"
+                >
+
+                <input
+                    id="connectionDistance"
+                    type="number"
+                    placeholder="Distance"
+                >
+
+                <input
+                    id="connectionQueue"
+                    type="number"
+                    placeholder="Queue Length"
+                >
+
+                <input
+                    id="connectionDelay"
+                    type="number"
+                    placeholder="Average Delay"
+                >
+
+                <button onclick="createRoadConnection()">
+                    Create Connection
+                </button>
+
+                <pre id="connectionResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Run Custom Simulation (SimPy)</h2>
+
+
+                <label for="simulationPlanId">
+                    Traffic Plan
+                </label>
+
+                <select
+                    id="simulationPlanId"
+                    onchange="updateSimulationPlanInfo()"
+                >
+
+                    <option value="">
+                        Select Traffic Plan
+                    </option>
+
+                </select>
+
+
+                <div
+                    id="simulationPlanInfo"
+                    style="margin-top: 10px;"
+                >
+
+                    <p>
+                        <strong>Plan Mode:</strong>
+
+                        <span id="simulationPlanMode">
+                            -
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Intersection:</strong>
+
+                        <span id="simulationIntersectionDisplay">
+                            Select a Traffic Plan
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Traffic Signal Program:</strong>
+
+                        <span id="simulationProgramDisplay">
+                            -
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <label for="simulationScenarioId">
+                    Scenario
+                </label>
+
+                <select id="simulationScenarioId">
+
+                    <option value="">
+                        Select Scenario
+                    </option>
+
+                </select>
+
+
+                <div id="simulationLogOptions">
+
+                    <label for="simulationLogLimit">
+                        Review Logs to Display
+                    </label>
+
+                    <select id="simulationLogLimit">
+
+                        <option value="5">
+                            5 Logs
+                        </option>
+
+                        <option
+                            value="10"
+                            selected
+                        >
+                            10 Logs
+                        </option>
+
+                        <option value="20">
+                            20 Logs
+                        </option>
+
+                        <option value="all">
+                            All Logs
+                        </option>
+
+                    </select>
+
+                    <p>
+                        Review logs apply to adaptive
+                        simulations. They show how the
+                        controller reviewed traffic and
+                        adjusted signal behaviour over time.
+                    </p>
+
+                </div>
+
+
+                <button onclick="runSimulation()">
+                    Run Simulation
+                </button>
+
+
+                <pre id="simulationResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Database Network Simulation</h2>
+
+                <p>
+                    Analyze the complete road network using all
+                    configured road connections.
+                </p>
+
+                <p>
+                    The network analysis calculates total travel time,
+                    total queue length, average delay, and identifies
+                    the main bottleneck connection.
+                </p>
+
+                <button onclick="simulateNetwork()">
+                    Simulate Network
+                </button>
+
+                <pre id="networkSimulationResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Database Route Optimization</h2>
+
+                <p>
+                    Find the best route between two intersections
+                    using the current road network conditions.
+                </p>
+
+                <p>
+                    The routing algorithm considers travel time,
+                    queue length, and average delay when calculating
+                    the lowest-cost route.
+                </p>
+
+
+                <label for="startIntersectionId">
+                    Start Intersection
+                </label>
+
+                <input
+                    id="startIntersectionId"
+                    type="number"
+                    min="1"
+                    placeholder="Start Intersection ID"
+                >
+
+
+                <label for="destinationIntersectionId">
+                    Destination Intersection
+                </label>
+
+                <input
+                    id="destinationIntersectionId"
+                    type="number"
+                    min="1"
+                    placeholder="Destination Intersection ID"
+                >
+
+
+                <button onclick="optimizeRoute()">
+                    Optimize Route
+                </button>
+
+
+                <pre id="routeResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Custom Simulator Emergency Event</h2>
+
+                <p>
+                    Create an emergency vehicle event for a traffic
+                    scenario. Adaptive signal control can then
+                    prioritize the selected emergency direction.
+                </p>
+
+
+                <label for="emergencyScenarioId">
+                    Scenario
+                </label>
+
+                <select id="emergencyScenarioId">
+
+                    <option value="">
+                        Select Scenario
+                    </option>
+
+                </select>
+
+
+                <label for="emergencyVehicleType">
+                    Emergency Vehicle Type
+                </label>
+
+                <select id="emergencyVehicleType">
+
+                    <option value="ambulance">
+                        Ambulance
+                    </option>
+
+                    <option value="fire truck">
+                        Fire Truck
+                    </option>
+
+                    <option value="police">
+                        Police Vehicle
+                    </option>
+
+                    <option value="emergency vehicle">
+                        Other Emergency Vehicle
+                    </option>
+
+                </select>
+
+
+                <label for="emergencyDirection">
+                    Priority Direction
+                </label>
+
+                <select id="emergencyDirection">
+
+                    <option value="NS">
+                        North-South (NS)
+                    </option>
+
+                    <option value="EW">
+                        East-West (EW)
+                    </option>
+
+                </select>
+
+
+                <label for="emergencyStartTime">
+                    Emergency Start Time (seconds)
+                </label>
+
+                <input
+                    id="emergencyStartTime"
+                    type="number"
+                    min="0"
+                    value="30"
+                    placeholder="Start Time"
+                >
+
+
+                <label for="emergencyEndTime">
+                    Emergency End Time (seconds)
+                </label>
+
+                <input
+                    id="emergencyEndTime"
+                    type="number"
+                    min="1"
+                    value="50"
+                    placeholder="End Time"
+                >
+
+
+                
+
+
+                <p>
+                    The emergency event is attached to the selected
+                    scenario. Run that scenario using an adaptive
+                    Traffic Plan to observe signal preemption.
+                </p>
+
+
+                <button onclick="createEmergencyEvent()">
+                    Create Emergency Event
+                </button>
+
+
+                <pre id="emergencyEventResult"></pre>
+
+            </section>
+
+<section class="card">
+<h2>Analytical Emergency Green-Wave Estimate</h2>
+<p>
+    Estimates route travel and signal waiting using database plans.
+    This form does not control live SUMO signals.
+    Use Live SUMO Emergency Priority for simulation control.
+</p>
+
+             
+
+                <p>
+                    Estimate an emergency route using Dijkstra's algorithm and database signal plans. These estimates do not alter live SUMO signals.
+                </p>
+
+                <label for="greenWaveVehicleType">
+                    Emergency Vehicle Type
+                </label>
+
+                <select id="greenWaveVehicleType">
+
+                    <option value="ambulance">
+                        Ambulance
+                    </option>
+
+                    <option value="fire truck">
+                        Fire Truck
+                    </option>
+
+                    <option value="police">
+                        Police Vehicle
+                    </option>
+
+                    <option value="emergency vehicle">
+                        Other Emergency Vehicle
+                    </option>
+
+                </select>
+
+                <label for="greenWaveStartIntersection">
+                    Start Intersection
+                </label>
+
+                <input
+                    id="greenWaveStartIntersection"
+                    type="number"
+                    min="1"
+                    placeholder="Start Intersection ID"
+                >
+
+                <label for="greenWaveDestinationIntersection">
+                    Destination Intersection
+                </label>
+
+                <input
+                    id="greenWaveDestinationIntersection"
+                    type="number"
+                    min="1"
+                    placeholder="Destination Intersection ID"
+                >
+
+                <label for="greenWavePlanIds">
+                    Fixed Traffic Plan IDs
+                </label>
+
+                <input
+                    id="greenWavePlanIds"
+                    type="text"
+                    placeholder="Example: 1,9"
+                >
+
+                <p>
+                    Enter one fixed Traffic Plan ID for each intersection
+                    in the route selected automatically by Dijkstra.
+                </p>
+                <label for="greenWaveRouteDirections">
+                    Route Directions
+                </label>
+
+                <input
+                    id="greenWaveRouteDirections"
+                    type="text"
+                    placeholder="Example: NS"
+                >
+
+                <p>
+                    Enter one direction for each road segment selected by Dijkstra.
+                    Use NS or EW, separated by commas.
+                </p>
+                <label for="greenWavePriorityDuration">
+                    Priority Duration (seconds)
+                </label>
+
+                <input
+                    id="greenWavePriorityDuration"
+                    type="number"
+                    min="1"
+                    value="60"
+                    placeholder="Priority Duration"
+                >
+
+                <button onclick="simulateGreenWave()">
+                    Simulate Green Wave
+                </button>
+
+                <pre id="greenWaveResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Compare Custom Simulator Plans</h2>
+<p>
+    <strong>Custom simulator comparison (SimPy).</strong>
+    Results describe a single-intersection queue simulation.
+    They are separate from SUMO and Adaptive V3 measurements.
+    Higher scores are better and depend on the selected plans
+    and weights. Random arrivals can produce different results
+    between runs.
+</p>
+
+
+                <label for="compareScenarioId">
+                    Scenario
+                </label>
+
+                <select id="compareScenarioId">
+
+                    <option value="">
+                        Select Scenario
+                    </option>
+
+                </select>
+
+
+                <label for="comparePlanIds">
+                    Traffic Plans
+                </label>
+
+                <select
+                    id="comparePlanIds"
+                    multiple
+                    size="6"
+                    onchange="updateComparisonInfo()"
+                >
+                </select>
+
+                <p>
+                    Select at least two Traffic Plans.
+                    Hold Ctrl while clicking to select
+                    multiple plans.
+                </p>
+
+
+                <div id="comparisonPlanInfo">
+
+                    <p>
+                        <strong>Comparison Intersection:</strong>
+
+                        <span id="comparisonIntersectionDisplay">
+                            Select at least two plans
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Selected Plans:</strong>
+
+                        <span id="comparisonSelectedCount">
+                            0
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <h3>Scoring Weights</h3>
+
+
+                <label for="compareDelayWeight">
+                    Delay Weight
+                </label>
+
+                <input
+                    id="compareDelayWeight"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    value="1"
+                    placeholder="Delay Weight"
+                >
+
+
+                <label for="compareQueueWeight">
+                    Queue Weight
+                </label>
+
+                <input
+                    id="compareQueueWeight"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    value="0.5"
+                    placeholder="Queue Weight"
+                >
+
+
+                <label for="compareThroughputWeight">
+                    Throughput Weight
+                </label>
+
+                <input
+                    id="compareThroughputWeight"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    value="0.2"
+                    placeholder="Throughput Weight"
+                >
+
+
+                <p>
+                    Higher weights make a performance
+                    metric more important when calculating
+                    the final comparison score.
+                </p>
+
+
+                <label class="checkbox-label">
+
+                    <input
+                        id="compareSaveResults"
+                        type="checkbox"
+                        checked
+                    >
+
+                    Save comparison simulation results
+
+                </label>
+
+
+                <button onclick="comparePlans()">
+                    Compare Plans
+                </button>
+
+
+                <pre id="comparisonResult"></pre>
+
+            </section>
+
+<section class="card">
+
+                <h2>Custom Simulator ML Delay Prediction</h2>
+
+
+                <label for="mlRunType">
+                    Prediction Mode
+                </label>
+
+                <select
+                    id="mlRunType"
+                    onchange="toggleMLFields()"
+                >
+
+                    <option value="adaptive">
+                        Adaptive
+                    </option>
+
+                    <option value="fixed">
+                        Fixed
+                    </option>
+
+                </select>
+
+
+                <input
+                    id="mlDuration"
+                    type="number"
+                    value="600"
+                    placeholder="Duration"
+                >
+
+
+                <h3>Traffic Flow(v/s)</h3>
+
+                <input
+                    id="mlNorth"
+                    type="number"
+                    step="0.01"
+                    placeholder="North Flow"
+                >
+
+                <input
+                    id="mlSouth"
+                    type="number"
+                    step="0.01"
+                    placeholder="South Flow"
+                >
+
+                <input
+                    id="mlEast"
+                    type="number"
+                    step="0.01"
+                    placeholder="East Flow"
+                >
+
+                <input
+                    id="mlWest"
+                    type="number"
+                    step="0.01"
+                    placeholder="West Flow"
+                >
+
+
+                <!-- FIXED MODE PARAMETERS -->
+
+                <div id="mlFixedFields">
+
+                    <h3>Fixed Signal Parameters</h3>
+
+                    <input
+                        id="mlNsGreen"
+                        type="number"
+                        value="30"
+                        placeholder="NS Green"
+                    >
+
+                    <input
+                        id="mlEwGreen"
+                        type="number"
+                        value="30"
+                        placeholder="EW Green"
+                    >
+
+                </div>
+
+
+                <!-- ADAPTIVE MODE PARAMETERS -->
+
+                <div id="mlAdaptiveFields">
+
+                    <h3>Adaptive Signal Parameters</h3>
+
+                    <input
+                        id="mlMinGreen"
+                        type="number"
+                        value="10"
+                        placeholder="Min Green"
+                    >
+
+                    <input
+                        id="mlMaxGreen"
+                        type="number"
+                        value="30"
+                        placeholder="Max Green"
+                    >
+
+                    <input
+                        id="mlReviewInterval"
+                        type="number"
+                        value="5"
+                        placeholder="Review Interval"
+                    >
+
+                    <input
+                        id="mlServiceTime"
+                        type="number"
+                        value="2"
+                        placeholder="Service Time"
+                    >
+
+                </div>
+
+
+                <h3>All Red</h3>
+
+                <input
+                    id="mlAllRed"
+                    type="number"
+                    value="2"
+                    placeholder="All Red"
+                >
+<p>
+    <strong>Custom simulator prediction (SimPy).</strong>
+    Enter directional inflows in vehicles per second and timings
+    in seconds. Predictions estimate average queue waiting time
+    for served vehicles. These models are not validated for SUMO
+    or Adaptive V3. Training scenarios used 600-second runs.
+</p>
+
+                <button onclick="predictDelay()">
+                    Predict Delay
+                </button>
+
+
+                <pre id="mlResult"></pre>
+
+            </section>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- LOGOUT -->
+    <!-- ===================================================== -->
+
+    <div class="logout-section">
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- JAVASCRIPT -->
+<!-- ===================================================== -->
+
+<script src="/static/script.js?v=30-sumo-main"></script>
+
 
 </body>
+
 </html>
